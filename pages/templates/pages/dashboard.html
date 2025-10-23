@@ -1,0 +1,147 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+body {
+    background-color: #f4f6f9;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* === Dashboard Header === */
+.dashboard-header {
+    text-align: center;
+    background: linear-gradient(135deg, #004d99, #0073e6);
+    color: white;
+    padding: 60px 20px;
+    border-radius: 0 0 40px 40px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.dashboard-header h2 {
+    font-weight: 700;
+    font-size: 2rem;
+}
+
+.dashboard-header p {
+    opacity: 0.9;
+}
+
+/* === Masonry Grid Layout === */
+.jobs-grid {
+    column-count: 3;
+    column-gap: 1.5rem;
+    margin: 50px auto;
+    max-width: 1200px;
+    padding: 0 20px;
+}
+
+@media (max-width: 992px) {
+    .jobs-grid { column-count: 2; }
+}
+@media (max-width: 600px) {
+    .jobs-grid { column-count: 1; }
+}
+
+/* === Job Card === */
+.job-card {
+    display: inline-block;
+    background: white;
+    width: 100%;
+    margin: 0 0 1.5rem;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+    break-inside: avoid;
+}
+
+.job-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.job-card h4 {
+    color: #004d99;
+    font-weight: 600;
+}
+
+.job-card p {
+    color: #555;
+    margin: 8px 0;
+    font-size: 0.95rem;
+}
+
+.job-card .btn {
+    background-color: #004d99;
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px;
+}
+.job-card .btn:hover {
+    background-color: #003366;
+}
+</style>
+
+<!-- === Dashboard Header === -->
+<section class="dashboard-header">
+    <h2>Welcome, {{ user.username }}!</h2>
+    <p>Browse available jobs and apply directly — just like JobStreet.</p>
+</section>
+
+<!-- === Job Grid === -->
+<div class="jobs-grid">
+    <div class="job-card">
+        <h4>IT Support Specialist</h4>
+        <p><strong>Company:</strong> Provincial Government of Bulacan</p>
+        <p><strong>Location:</strong> Malolos, Bulacan</p>
+        <p>Provide tech support, troubleshoot systems, and assist departments with software operations.</p>
+        <a href="#" class="btn">Apply Now</a>
+    </div>
+
+    <div class="job-card">
+        <h4>Administrative Assistant</h4>
+        <p><strong>Company:</strong> HR Department</p>
+        <p><strong>Location:</strong> City Hall, Bulacan</p>
+        <p>Assist with clerical tasks, data encoding, and document management. Open for fresh grads.</p>
+        <a href="#" class="btn">Apply Now</a>
+    </div>
+
+    <div class="job-card">
+        <h4>Photographer / Multimedia Staff</h4>
+        <p><strong>Company:</strong> Information Office</p>
+        <p><strong>Location:</strong> Malolos</p>
+        <p>Capture official events, edit content, and handle visual media production.</p>
+        <a href="#" class="btn">Apply Now</a>
+    </div>
+
+    <div class="job-card">
+        <h4>Database Administrator</h4>
+        <p><strong>Company:</strong> IT Department</p>
+        <p><strong>Location:</strong> Bulacan Provincial Capitol</p>
+        <p>Maintain and secure databases, ensure backups, and support development projects.</p>
+        <a href="#" class="btn">Apply Now</a>
+    </div>
+
+    <div class="job-card">
+        <h4>Public Relations Officer</h4>
+        <p><strong>Company:</strong> Communications Office</p>
+        <p><strong>Location:</strong> Malolos</p>
+        <p>Prepare press releases, manage events, and assist in community outreach programs.</p>
+        <a href="#" class="btn">Apply Now</a>
+    </div>
+
+    <div class="job-card">
+        <h4>Finance Assistant</h4>
+        <p><strong>Company:</strong> Treasury Department</p>
+        <p><strong>Location:</strong> Bulacan Capitol</p>
+        <p>Assist in payroll, budget tracking, and financial reporting for government operations.</p>
+        <a href="#" class="btn">Apply Now</a>
+    </div>
+</div>
+{% endblock %}

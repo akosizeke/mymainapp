@@ -1,0 +1,195 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+/* === Overall Layout === */
+body {
+    background-color: #f8f9fc;
+    font-family: "Poppins", sans-serif;
+}
+
+/* === Hero Section === */
+.hero-section {
+    background: linear-gradient(135deg, #004d99, #0073e6);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+    border-radius: 0 0 80px 80px; /* curved bottom edges */
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.hero-section h1 {
+    font-weight: 700;
+    font-size: 2.3rem;
+    margin-bottom: 10px;
+}
+
+.hero-section p {
+    font-size: 1.1rem;
+    opacity: 0.95;
+}
+
+/* === Search Box === */
+.search-box {
+    background: white;
+    border-radius: 20px;
+    padding: 20px 25px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 35px auto 0;
+    max-width: 700px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 220px;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 0.95rem;
+}
+
+.search-box button {
+    background-color: #004d99;
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.search-box button:hover {
+    background-color: #003366;
+}
+
+/* === Sign-in Box === */
+.signin-box {
+    background: white;
+    max-width: 400px;
+    margin: 60px auto;
+    padding: 35px 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.signin-box h2 {
+    font-size: 1.4rem;
+    color: #004d99;
+    margin-bottom: 20px;
+}
+
+.signin-box .btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    color: white;
+    background-color: #004d99;
+    transition: 0.3s;
+}
+.signin-box .btn:hover {
+    background-color: #003366;
+}
+
+.signin-box a {
+    color: #004d99;
+    text-decoration: none;
+    font-weight: 500;
+}
+.signin-box a:hover {
+    text-decoration: underline;
+}
+
+/* === Employers Section === */
+.employers {
+    text-align: center;
+    margin: 60px auto 80px;
+    max-width: 700px;
+    background: white;
+    padding: 50px 20px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+}
+
+.employers h2 {
+    color: #004d99;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.employers p {
+    color: #333;
+    margin-bottom: 25px;
+    font-size: 1.05rem;
+}
+
+.employers button {
+    background-color: #004d99;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.employers button:hover {
+    background-color: #003366;
+}
+
+/* === Responsive Fixes === */
+@media (max-width: 768px) {
+    .hero-section {
+        border-radius: 0 0 50px 50px;
+        padding: 60px 15px;
+    }
+
+    .search-box {
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+    .signin-box, .employers {
+        margin: 40px 15px;
+        border-radius: 15px;
+    }
+}
+</style>
+
+<!-- === Hero Section === -->
+<section class="hero-section">
+    <h1>Find Your Next Opportunity</h1>
+    <p>Discover job openings that match your skills and goals.</p>
+
+    <div class="search-box">
+        <input type="text" placeholder="Enter role or keyword (e.g., Python Developer)">
+        <input type="text" placeholder="Enter location or Remote">
+        <button>Search Jobs</button>
+    </div>
+</section>
+
+<!-- === Sign In Box (Only if not logged in) === -->
+{% if not user.is_authenticated %}
+<div class="signin-box">
+    <h2>Sign in to Continue</h2>
+    <a href="{% url 'login' %}" class="btn btn-primary">Sign In</a>
+    <p style="margin-top:15px;">
+        Don’t have an account? <a href="{% url 'register' %}">Register</a>
+    </p>
+</div>
+{% endif %}
+
+<!-- === Employers Section === -->
+<section class="employers">
+    <h2>Hiring Now</h2>
+    <p>Join government agencies that value talent, growth, and public service.</p>
+    <button>View All Departments</button>
+</section>
+{% endblock %}
